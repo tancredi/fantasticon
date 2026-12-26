@@ -130,6 +130,30 @@ module.exports = {
 };
 ```
 
+#### Writing a custom template to a Less file
+
+Use the same asset key in `templates` and `pathOptions` to choose both the template and the complete output filename. For example, save the following as `.fantasticonrc.js` to write Less directly from a Handlebars template.
+
+```js
+module.exports = {
+  inputDir: './icons',
+  outputDir: './dist',
+  assetTypes: ['css'],
+  templates: { css: './icons.less.hbs' },
+  pathOptions: { css: './dist/icons.less' }
+};
+```
+
+The template supplies the Less syntax. A minimal `icons.less.hbs` can define a variable for each icon.
+
+```hbs
+{{#each codepoints}}
+  @icon-{{@key}}: "{{codepoint this}}";
+{{/each}}
+```
+
+Fantasticon writes the rendered template to `dist/icons.less` in place of `dist/icons.css`. Relative paths in `pathOptions` start at the working directory, so include the destination directory in the path.
+
 ### API
 
 #### Simple usage
